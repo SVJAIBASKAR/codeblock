@@ -1,0 +1,162 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "robot_function_def",
+        "id": "scan_perimeter",
+        "x": 20,
+        "y": 20,
+        "fields": {
+          "NAME": "scan_perimeter"
+        },
+        "inputs": {
+          "BODY": {
+            "block": {
+              "type": "robot_forward",
+              "id": "move1",
+              "fields": {
+                "DISTANCE": 50
+              },
+              "next": {
+                "block": {
+                  "type": "robot_turn_left",
+                  "id": "turn1",
+                  "fields": {
+                    "ANGLE": 90
+                  },
+                  "next": {
+                    "block": {
+                      "type": "robot_forward",
+                      "id": "move2",
+                      "fields": {
+                        "DISTANCE": 50
+                      },
+                      "next": {
+                        "block": {
+                          "type": "robot_turn_left",
+                          "id": "turn2",
+                          "fields": {
+                            "ANGLE": 90
+                          },
+                          "next": {
+                            "block": {
+                              "type": "robot_forward",
+                              "id": "move3",
+                              "fields": {
+                                "DISTANCE": 50
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "robot_turn_left",
+                                  "id": "turn3",
+                                  "fields": {
+                                    "ANGLE": 90
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "robot_forward",
+                                      "id": "move4",
+                                      "fields": {
+                                        "DISTANCE": 50
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "robot_turn_left",
+                                          "id": "turn4",
+                                          "fields": {
+                                            "ANGLE": 90
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "robot_when_start",
+        "id": "start_event",
+        "x": 20,
+        "y": 200,
+        "next": {
+          "block": {
+            "type": "robot_set_variable",
+            "id": "set_distance",
+            "fields": {
+              "VAR": "sensor_reading"
+            },
+            "inputs": {
+              "VALUE": {
+                "block": {
+                  "type": "robot_get_distance",
+                  "id": "get_dist"
+                }
+              }
+            },
+            "next": {
+              "block": {
+                "type": "controls_if",
+                "id": "if_check",
+                "inputs": {
+                  "IF0": {
+                    "block": {
+                      "type": "robot_logic_compare",
+                      "id": "compare1",
+                      "fields": {
+                        "OP": "LT"
+                      },
+                      "inputs": {
+                        "A": {
+                          "block": {
+                            "type": "robot_get_variable",
+                            "id": "get_sensor"
+                          }
+                        },
+                        "B": {
+                          "block": {
+                            "type": "robot_number",
+                            "id": "num30",
+                            "fields": {
+                              "NUM": 30
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "DO0": {
+                    "block": {
+                      "type": "robot_function_call",
+                      "id": "call_scan",
+                      "fields": {
+                        "NAME": "scan_perimeter"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "robot_led_on",
+                          "id": "led_on"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^\\$env:PATH = \\[System\\.Environment\\]::GetEnvironmentVariable\\(\"PATH\", \"Machine\"\\) \\+ \";\" \\+ \\[System\\.Environment\\]::GetEnvironmentVariable\\(\"PATH\", \"User\"\\) ; node --version ; npm --version$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}
